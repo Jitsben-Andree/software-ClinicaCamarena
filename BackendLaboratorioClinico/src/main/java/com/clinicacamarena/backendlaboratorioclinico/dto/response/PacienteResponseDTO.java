@@ -8,7 +8,7 @@ import java.time.LocalDate;
 @Data
 @Builder
 public class PacienteResponseDTO {
-    //esto para enviasr los datos de manera segura haciea mi frontend sin expoenr contra  ni datos sensibles
+    //esto para enviasr los datos de manera segura hacia mi frontend sin expoenr contra  ni datos sensibles
     private Integer idPaciente;
     private String dni;
 
