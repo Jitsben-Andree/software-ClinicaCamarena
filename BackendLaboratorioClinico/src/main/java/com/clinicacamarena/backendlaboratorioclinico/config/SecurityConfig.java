@@ -1,38 +1,71 @@
 package com.clinicacamarena.backendlaboratorioclinico.config;
 
+import com.clinicacamarena.backendlaboratorioclinico.security.CustomUserDetailsService;
+import com.clinicacamarena.backendlaboratorioclinico.security.JwtAuthenticationFilter;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 
 @Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
-    //encriptamos la contraseña para guardar en la db
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
 
-    //para probar en postman, equipo tenemos q quitar esto cuando empecemos con el frontend
+    private final JwtAuthenticationFilter jwtAuthFilter;
+
+    // Inyectamos el provider que ahora viene de nuestro ApplicationConfig
+    private final AuthenticationProvider authenticationProvider;
+
+    // Rutas que no necesitan token (Públicas)
+    private static final String[] PUBLIC_URLS = {
+            "/api/auth/**",
+            "/api/pacientes/registrar"
+    };
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                // desactivamos CSRF esto no es necesario apra la api rest con angular
+                .cors(Customizer.withDefaults()) // Habilitamos CORS a nivel de seguridad para Angular
                 .csrf(AbstractHttpConfigurer::disable)
-
-                // configuramos que rutas son públicas y cuales seran privadas
                 .authorizeHttpRequests(auth -> auth
-                        //  hacemos publico el endpoint de registro para probar con postman
-                        .requestMatchers("/api/pacientes/registrar").permitAll()
-
-                        // cualquier otra peticion al servidor requerirá autenticacion , solooo para pruebassss
-                        .anyRequest().authenticated()
-                );
+                        .requestMatchers(PUBLIC_URLS).permitAll() // Permite login y registro
+                        .anyRequest().authenticated() // Todo lo demás requiere token
+                )
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authenticationProvider(authenticationProvider)
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    // Configuración global de CORS para que Angular (puerto 4200) se conecte sin bloqueos
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(List.of("http://localhost:4200"));
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
     }
 }
