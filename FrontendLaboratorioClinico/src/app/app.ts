@@ -1,13 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
+  standalone: true,
+  imports: [RouterOutlet], // ¡VITAL! Importamos la herramienta de rutas
+  // El router-outlet es el "hueco" donde Angular inyectará el LoginComponent, DashboardComponent, etc.
+  template: `<router-outlet></router-outlet>`, 
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('FrontendLaboratorioClinico');
+  title = 'FrontendLaboratorioClinico';
 }

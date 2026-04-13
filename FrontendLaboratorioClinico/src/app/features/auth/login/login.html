@@ -1,0 +1,38 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Lab. Camarena</h2>
+    <p>Inicia sesión en tu cuenta</p>
+
+    <!-- Enlazamos el formulario al código TypeScript -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-group">
+        <label for="correo">Correo Electrónico</label>
+        <input id="correo" type="email" formControlName="correo" placeholder="don.ricardo@email.com">
+        
+        <!-- NUEVA SINTAXIS ANGULAR: Mostrar error si el correo es inválido -->
+        @if (loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched) {
+          <small class="error-text">Ingresa un correo válido.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" formControlName="password" placeholder="******">
+        
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <small class="error-text">La contraseña es obligatoria.</small>
+        }
+      </div>
+
+      <!-- Mostrar error devuelto por Spring Boot (Ej. Contraseña incorrecta) -->
+      @if (errorMessage) {
+        <div class="error-alert">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button type="submit" [disabled]="loginForm.invalid">Ingresar</button>
+    </form>
+  </div>
+</div>
