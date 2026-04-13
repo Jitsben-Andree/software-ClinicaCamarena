@@ -35,7 +35,7 @@ public class SecurityConfig {
     // Inyectamos el provider que ahora viene de nuestro ApplicationConfig
     private final AuthenticationProvider authenticationProvider;
 
-    // Rutas que no necesitan token (Públicas)
+    // Rutas
     private static final String[] PUBLIC_URLS = {
             "/api/auth/**",
             "/api/pacientes/registrar"
@@ -44,10 +44,10 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .cors(Customizer.withDefaults()) // Habilitamos CORS a nivel de seguridad para Angular
+                .cors(Customizer.withDefaults()) // habilitamos CORS a nivel de seguridad para Angular
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(PUBLIC_URLS).permitAll() // Permite login y registro
+                        .requestMatchers(PUBLIC_URLS).permitAll() // permite login y registro
                         .anyRequest().authenticated() // Todo lo demás requiere token
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -57,7 +57,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Configuración global de CORS para que Angular (puerto 4200) se conecte sin bloqueos
+    // configuración global de CORS para que Angular (puerto 4200) se conecte sin bloqueos
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
