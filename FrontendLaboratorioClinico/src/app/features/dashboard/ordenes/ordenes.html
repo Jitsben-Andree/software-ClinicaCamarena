@@ -1,0 +1,163 @@
+<div class="space-y-6 animate-fade-in relative">
+  <div class="flex items-center gap-3">
+    <div class="p-3 bg-blue-100 text-blue-600 rounded-lg">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+    </div>
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900">Nueva Orden de Atención</h2>
+      <p class="text-sm text-gray-500">Punto de venta, facturación y agendamiento clínico.</p>
+    </div>
+  </div>
+
+  @if (cargandoDatos) {
+    <div class="bg-white p-12 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-4">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <p class="text-gray-500 font-medium text-lg">Cargando base de datos...</p>
+    </div>
+  } @else if (ordenGeneradaExitosamente) {
+    <!-- ÉXITO -->
+    <div class="bg-green-50 border border-green-200 p-10 rounded-xl text-center space-y-4 shadow-sm animate-fade-in">
+      <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <h3 class="text-2xl font-bold text-green-800">¡Orden {{ codigoOrdenGenerada }} Generada con Éxito!</h3>
+      <p class="text-green-600 max-w-md mx-auto">
+        El comprobante de pago ha sido generado y la cita está agendada en el sistema.
+      </p>
+      <div class="pt-6">
+        <button (click)="reiniciarVenta()" class="bg-white text-green-700 border border-green-300 hover:bg-green-100 px-6 py-2.5 rounded-lg font-bold transition-colors">
+          Registrar Nueva Orden
+        </button>
+      </div>
+    </div>
+  } @else {
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="lg:col-span-2 space-y-6">
+        
+        <!-- PASO 1 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <span class="bg-blue-100 text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-sm">1</span> Datos del Paciente
+          </h3>
+          @if (pacienteSeleccionado) {
+            <div class="flex items-center justify-between bg-blue-50 border border-blue-100 p-4 rounded-lg">
+              <div>
+                <p class="font-bold text-blue-900">{{ pacienteSeleccionado.nombreCompleto }}</p>
+                <p class="text-sm text-blue-700">DNI: {{ pacienteSeleccionado.dni }}</p>
+              </div>
+              <button (click)="pacienteSeleccionado = null" class="text-sm text-red-500 hover:text-red-700 font-medium underline">Cambiar</button>
+            </div>
+          } @else {
+            <div class="relative">
+              <input type="text" [(ngModel)]="busquedaPaciente" placeholder="Buscar DNI o Nombre..." class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500">
+              @if (pacientesFiltrados.length > 0) {
+                <ul class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg">
+                  @for (paciente of pacientesFiltrados; track paciente.idPaciente) {
+                    <li (click)="seleccionarPaciente(paciente)" class="px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100"><p class="font-bold">{{ paciente.nombreCompleto }}</p></li>
+                  }
+                </ul>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- PASO 2 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6" [class.opacity-50]="!pacienteSeleccionado">
+          <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <span class="bg-blue-100 text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-sm">2</span> Agregar Exámenes
+          </h3>
+          <div class="relative">
+            <input type="text" [(ngModel)]="busquedaExamen" placeholder="Buscar examen..." [disabled]="!pacienteSeleccionado" class="w-full pl-4 pr-4 py-3 border border-gray-300 rounded-lg outline-none focus:border-blue-500 disabled:bg-gray-50">
+            @if (examenesFiltrados.length > 0) {
+              <ul class="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg">
+                @for (examen of examenesFiltrados; track examen.idExamen) {
+                  <li (click)="agregarAlCarrito(examen)" class="flex justify-between px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100">
+                    <span class="font-bold">{{ examen.nombreExamen }}</span><span class="text-green-600 font-bold">S/. {{ examen.precioVigente }}</span>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+
+        <!-- PASO 3: CITA Y PAGO (NUEVO) -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6" [class.opacity-50]="!pacienteSeleccionado || carritoExamenes.length === 0">
+          <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <span class="bg-blue-100 text-blue-600 rounded-full w-6 h-6 flex items-center justify-center text-sm">3</span> Agendamiento y Pago
+          </h3>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Selector de Cita -->
+            <div class="space-y-3">
+              <label class="block text-sm font-bold text-gray-700">Tipo de Atención</label>
+              <div class="flex gap-4">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="tipoAtencion" [(ngModel)]="tipoAtencion" value="INMEDIATA" class="w-4 h-4 text-blue-600">
+                  <span class="text-sm">Inmediata (Ahora)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="tipoAtencion" [(ngModel)]="tipoAtencion" value="PROGRAMADA" class="w-4 h-4 text-blue-600">
+                  <span class="text-sm">Programar Cita</span>
+                </label>
+              </div>
+
+              <!-- Calendario si es programada -->
+              @if (tipoAtencion === 'PROGRAMADA') {
+                <div class="grid grid-cols-2 gap-2 mt-2 animate-fade-in">
+                  <input type="date" [(ngModel)]="fechaCita" class="border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none">
+                  <input type="time" [(ngModel)]="horaCita" class="border border-gray-300 rounded-lg px-3 py-2 text-sm outline-none">
+                </div>
+              }
+            </div>
+
+            <!-- Selector de Pago -->
+            <div class="space-y-3 border-l border-gray-100 pl-6">
+              <label class="block text-sm font-bold text-gray-700">Método de Pago</label>
+              <select [(ngModel)]="metodoPago" class="w-full border border-gray-300 rounded-lg px-3 py-2 outline-none focus:border-blue-500 bg-white">
+                <option value="EFECTIVO">💵 Efectivo</option>
+                <option value="TARJETA">💳 Tarjeta (Visa/MC)</option>
+                <option value="YAPE">📱 Yape</option>
+                <option value="PLIN">📱 Plin</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COLUMNA DERECHA (CARRITO) -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 sticky top-6">
+          <h3 class="text-lg font-bold text-gray-800 mb-4 border-b border-gray-100 pb-3">Resumen de la Orden</h3>
+          <div class="space-y-4 mb-6 min-h-[150px]">
+            @if (carritoExamenes.length === 0) {
+              <div class="text-center py-8 text-gray-400"><p class="text-sm">El carrito está vacío</p></div>
+            } @else {
+              @for (item of carritoExamenes; track item.idExamen; let i = $index) {
+                <div class="flex justify-between items-start group">
+                  <div class="flex-1"><p class="text-sm font-bold">{{ item.nombreExamen }}</p></div>
+                  <div class="text-right">
+                    <p class="text-sm font-bold">S/. {{ item.precioVigente }}</p>
+                    <button (click)="quitarDelCarrito(i)" class="text-xs text-red-500 hover:underline">Quitar</button>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+          <div class="border-t border-gray-100 pt-4 mb-6">
+            <div class="flex justify-between items-center text-lg">
+              <span class="font-medium text-gray-600">Total a Pagar:</span>
+              <span class="font-bold text-2xl text-green-600">S/. {{ calcularTotal() | number:'1.2-2' }}</span>
+            </div>
+          </div>
+          <button (click)="generarOrden()" [disabled]="!pacienteSeleccionado || carritoExamenes.length === 0 || guardandoOrden"
+                  class="w-full py-3 rounded-lg font-bold text-white bg-green-600 hover:bg-green-700 disabled:bg-gray-300 transition-all">
+            {{ guardandoOrden ? 'Procesando...' : 'Confirmar Venta y Cobrar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

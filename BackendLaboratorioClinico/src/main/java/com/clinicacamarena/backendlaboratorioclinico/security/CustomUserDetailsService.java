@@ -9,25 +9,27 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 
 @Service
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
-    //esta es como el tradictor entre la db y el spring security
+
     private final UsuarioRepository usuarioRepository;
 
     @Override
+    @Transactional(readOnly = true) // <-- ¡LA SOLUCIÓN! Mantiene la conexión abierta para poder leer el Rol "Perezoso"
     public UserDetails loadUserByUsername(String correo) throws UsernameNotFoundException {
-        // buscamos el usuario por su correo
+        // Buscamos el usuario por su correo
         Usuario usuario = usuarioRepository.findByCorreo(correo)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado con correo: " + correo));
 
-        // traducimos nuestro : ROLL     al formato que entiende Spring Security
+        // Traducimos nuestro 'Rol' al formato que entiende Spring Security
         SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_" + usuario.getRol().getNombreRol().toUpperCase());
 
-        // devolvemos el usuario en el formato de Spring Security
+        // Devolvemos el usuario en el formato de Spring Security
         return new User(
                 usuario.getCorreo(),
                 usuario.getPasswordHash(),

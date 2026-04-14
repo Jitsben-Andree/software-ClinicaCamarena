@@ -1,23 +1,23 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
-  //ruta por defecto, si alguien entra a "localhost:4200/" lo enviamos directo al login
-  {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full'
-  },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', loadComponent: () => import('./features/auth/login/login').then(m => m.Login) },
   
-  //esta ruta de login, usamos "Lazy Loading" para que la app cargue rapidísimo
   {
-    path: 'login',
-    loadComponent: () => import('./features/auth/login/login').then(m => m.Login)
-  },
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/dashboard/dashboard').then(m => m.Dashboard),
+    children: [
+      { path: '', redirectTo: 'resumen', pathMatch: 'full' },
+      { path: 'resumen', loadComponent: () => import('./features/dashboard/resumen/resumen').then(m => m.Resumen) },
+      { path: 'pacientes', loadComponent: () => import('./features/dashboard/pacientes/pacientes').then(m => m.Pacientes) },
+      { path: 'catalogo', loadComponent: () => import('./features/dashboard/catalogo/catalogo').then(m => m.Catalogo) },
+      { path: 'ordenes', loadComponent: () => import('./features/dashboard/ordenes/ordenes').then(m => m.Ordenes) },
+      { path: 'topico', loadComponent: () => import('./features/dashboard/topico/topico').then(m => m.Topico) }
 
-  // ruta de Respaldo (Wildcard): Si alguien escribe una URL que no existe (ej. localhost:4200/asdfg),
-  // lo regresamos a la pantalla de login por seguridad.
-  {
-    path: '**',
-    redirectTo: 'login'
-  }
-];
+    ]
+  },
+  { path: '**', redirectTo: 'login' }
+]

@@ -3,21 +3,20 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/service/auth.service';
 
-
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule], // Importamos la herramienta para formularios
+  imports: [ReactiveFormsModule], 
   templateUrl: './login.html',
-  styleUrl: './login.css' // Enlaza el archivo de estilos
+  styleUrl: './login.css' 
 })
 export class Login {
-  // Inyección de dependencias moderna
+  // inyección de dependencias 
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  // Definimos las reglas del formulario
+  // definimos las reglas del formulario
   loginForm = this.fb.nonNullable.group({
     correo: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]]
@@ -27,19 +26,19 @@ export class Login {
 
   onSubmit() {
     if (this.loginForm.valid) {
-      this.errorMessage = ''; // Limpiamos errores previos
+      this.errorMessage = ''; // esot paral limpiarr errores previos
       
-      // Enviamos la petición a Spring Boot
+      // enviamos la petición a Spring Boot
       this.authService.login(this.loginForm.getRawValue()).subscribe({
         next: (response) => {
-          // Si es exitoso, guardamos el token
+          // si es exitoso, guardamos el token
           this.authService.guardarToken(response.token);
-          alert('¡Login exitoso! Bienvenido ' + response.rol);
           
-          // Aquí luego agregaremos: this.router.navigate(['/dashboard']);
+          //redirigimos al dashboard automáticamente
+          this.router.navigate(['/dashboard']);
         },
         error: (err) => {
-          // Si Spring Boot rechaza la petición (401 o 403)
+          // si Spring Boot rechaza la petición (401 o 403)
           this.errorMessage = 'Correo o contraseña incorrectos.';
           console.error(err);
         }

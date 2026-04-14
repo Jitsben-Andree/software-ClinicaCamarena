@@ -1,5 +1,6 @@
 package com.clinicacamarena.backendlaboratorioclinico.service.impl;
 
+import com.clinicacamarena.backendlaboratorioclinico.dto.request.PacienteActualizarRequestDTO;
 import com.clinicacamarena.backendlaboratorioclinico.dto.request.PacienteRegistroRequestDTO;
 import com.clinicacamarena.backendlaboratorioclinico.dto.response.PacienteResponseDTO;
 import com.clinicacamarena.backendlaboratorioclinico.model.actors.Paciente;
@@ -14,9 +15,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class PacienteServiceImpl implements PacienteService {
+
 
     // inyectamos los repositorios  y el encriptador de contraseñas
     private final PacienteRepository pacienteRepository;
@@ -74,6 +78,63 @@ public class PacienteServiceImpl implements PacienteService {
                 .celular(pacienteGuardado.getCelular())
                 .correoContacto(pacienteGuardado.getCorreoContacto())
                 .idUsuarioAsociado(usuarioGuardado.getIdUsuario())
+                .build();
+    }
+
+    @Override
+    @Transactional(readOnly = true) // readOnly mejora el rendimiento porque solo vamos a leer datos
+    public List<PacienteResponseDTO> obtenerTodos() {
+
+        // 1. Buscamos todos los pacientes en la Base de Datos
+        List<Paciente> pacientesBD = pacienteRepository.findAll();
+
+        // 2. Convertimos cada Paciente a un PacienteResponseDTO para enviarlo seguro
+        return pacientesBD.stream().map(paciente ->
+                PacienteResponseDTO.builder()
+                        .idPaciente(paciente.getIdPaciente())
+                        .dni(paciente.getDni())
+                        .nombreCompleto(paciente.getNombres() + " " + paciente.getApellidoPaterno() + " " + (paciente.getApellidoMaterno() != null ? paciente.getApellidoMaterno() : ""))
+                        .fechaNacimiento(paciente.getFechaNacimiento())
+                        .celular(paciente.getCelular())
+                        .correoContacto(paciente.getCorreoContacto())
+                        .idUsuarioAsociado(paciente.getUsuario() != null ? paciente.getUsuario().getIdUsuario() : null)
+                        .build()
+        ).toList();
+    }
+
+
+    @Override
+    @Transactional
+    public PacienteResponseDTO actualizarPaciente(Integer id, PacienteActualizarRequestDTO requestDTO) {
+        Paciente paciente = pacienteRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
+
+        paciente.setDni(requestDTO.getDni());
+        paciente.setNombres(requestDTO.getNombres());
+        paciente.setApellidoPaterno(requestDTO.getApellidoPaterno());
+        paciente.setApellidoMaterno(requestDTO.getApellidoMaterno());
+        paciente.setFechaNacimiento(requestDTO.getFechaNacimiento());
+        paciente.setSexoBiologico(requestDTO.getSexoBiologico());
+        paciente.setCelular(requestDTO.getCelular());
+        paciente.setCorreoContacto(requestDTO.getCorreoContacto());
+
+        if (paciente.getUsuario() != null) {
+            paciente.getUsuario().setCorreo(requestDTO.getCorreoContacto());
+        }
+
+        Paciente pacienteGuardado = pacienteRepository.save(paciente);
+
+        return PacienteResponseDTO.builder()
+                .idPaciente(pacienteGuardado.getIdPaciente())
+                .dni(pacienteGuardado.getDni())
+                .nombreCompleto(pacienteGuardado.getNombres() + " " + pacienteGuardado.getApellidoPaterno())
+                .fechaNacimiento(pacienteGuardado.getFechaNacimiento())
+                .celular(pacienteGuardado.getCelular())
+                .correoContacto(pacienteGuardado.getCorreoContacto())
+                .nombres(pacienteGuardado.getNombres())
+                .apellidoPaterno(pacienteGuardado.getApellidoPaterno())
+                .apellidoMaterno(pacienteGuardado.getApellidoMaterno())
+                .sexoBiologico(pacienteGuardado.getSexoBiologico())
                 .build();
     }
 }

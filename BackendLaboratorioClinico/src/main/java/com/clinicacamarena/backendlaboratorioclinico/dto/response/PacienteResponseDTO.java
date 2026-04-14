@@ -20,4 +20,9 @@ public class PacienteResponseDTO {
 
     // Devolvemos el ID del usuario web por si el frontend necesita hacer validaciones
     private Integer idUsuarioAsociado;
+
+    private String nombres;
+    private String apellidoPaterno;
+    private String apellidoMaterno;
+    private String sexoBiologico;
 }
