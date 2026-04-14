@@ -1,0 +1,184 @@
+/* Variables de color de marca y diseño */
+:host {
+  --primary-green: #00965e; /* El verde esmeralda de tu logo */
+  --dark-green: #00774a;
+  --primary-red: #dc3545; /* Rojo para cerrar sesión */
+  --dark-red: #bb2d3b;
+  --bg-white: #ffffff;
+  --bg-cream: #fefefe; /* Un toque casi imperceptible de color */
+  --text-dark: #2c3e50; /* Un azul marino muy oscuro, más elegante que negro */
+  --text-muted: #7f8c8d;
+  --transition: all 0.3s ease-in-out;
+}
+
+.header-wrapper {
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(0, 150, 94, 0.05); /* Sombra ultra sutil color verde */
+  background-color: var(--bg-white);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  position: relative;
+  z-index: 1000;
+}
+
+.container {
+  max-width: 96%; /* Expandimos el ancho a casi toda la pantalla */
+  margin: 0 auto;
+  padding: 0 20px; 
+}
+
+/* --- Top Bar --- */
+.top-bar {
+  background-color: #f1f3f1; /* Un gris verdoso muy pálido */
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-group {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Más espacio entre items */
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.icon-small {
+  font-size: 1.1rem; /* Íconos un poco más grandes y limpios */
+  color: var(--primary-green); /* Los íconos en la barra superior son verdes */
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20; /* Íconos finos */
+}
+
+.top-bar-link {
+  text-decoration: none;
+  color: var(--primary-green);
+  font-weight: 600;
+  margin-left: 20px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(0,0,0,0.1);
+  transition: var(--transition);
+}
+
+.top-bar-link:hover {
+  color: var(--dark-green);
+  text-decoration: underline;
+}
+
+/* --- Main Nav --- */
+.main-nav {
+  padding: 20px 0; /* Más aire arriba y abajo del logo */
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-img {
+  max-height: 90px; /* Un poco más grande */
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05); /* Efecto sutil al pasar el mouse */
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px; /* Mucho espacio entre links de navegación */
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  transition: var(--transition);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--primary-green);
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--primary-green);
+}
+
+.nav-link:hover::after {
+  width: 100%; /* Animación de subrayado elegante */
+}
+
+/* --- Botón Principal de Alto Impacto (Verde) --- */
+.btn-primary-impact {
+  background-color: var(--primary-green);
+  border: none;
+  color: white;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 15px rgba(0, 150, 94, 0.25);
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary-impact:hover {
+  background-color: var(--dark-green);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 150, 94, 0.35);
+}
+
+/* --- Botón de Cerrar Sesión (Rojo) --- */
+.btn-logout-impact {
+  background-color: var(--primary-red);
+  border: none;
+  color: white;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 15px rgba(220, 53, 69, 0.25);
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-logout-impact:hover {
+  background-color: var(--dark-red);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(220, 53, 69, 0.35);
+}
+
+.btn-primary-impact:active, .btn-logout-impact:active {
+  transform: translateY(-1px);
+}

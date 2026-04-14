@@ -1,0 +1,52 @@
+:host { --primary: #00965e; --dark: #001f15; }
+
+.intranet-wrapper {
+  min-height: 90vh;
+  background: linear-gradient(135deg, #f0f7f4 0%, #ffffff 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px; font-family: 'Segoe UI', sans-serif;
+}
+
+.portal-card {
+  background: white; width: 100%; max-width: 450px;
+  border-radius: 30px; overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+.tab-header { display: flex; background: #f1f5f9; }
+.tab-header button {
+  flex: 1; padding: 20px; border: none; cursor: pointer;
+  font-weight: 700; color: #64748b; transition: 0.3s; background: transparent;
+}
+.tab-header button.active { background: white; color: var(--primary); }
+
+.form-content { padding: 40px; }
+.header-content { text-align: center; margin-bottom: 30px; }
+.icon-main { font-size: 50px; color: var(--primary); margin-bottom: 15px; }
+.header-content h2 { color: var(--dark); margin: 0; }
+.header-content p { color: #94a3b8; font-size: 0.9rem; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 8px; }
+.form-group input {
+  width: 100%; padding: 12px 15px; border: 2px solid #f1f5f9; border-radius: 12px;
+  outline: none; transition: 0.3s;
+}
+.form-group input:focus { border-color: var(--primary); }
+
+.btn-submit {
+  width: 100%; padding: 15px; background: var(--primary); color: white;
+  border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s;
+}
+.btn-submit:hover { background: var(--dark); transform: translateY(-3px); }
+
+/* DASHBOARD */
+.dash-card { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.dash-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.result-list .item {
+  display: flex; align-items: center; gap: 20px; padding: 20px;
+  border-bottom: 1px solid #f1f5f9; transition: 0.3s;
+}
+.result-list .item:hover { background: #f8fafc; }
+.status.ready { color: var(--primary); font-weight: 800; font-size: 0.8rem; }
+.dl-btn { background: var(--primary); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }

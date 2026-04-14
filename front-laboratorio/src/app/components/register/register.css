@@ -1,0 +1,135 @@
+/* --- ESTILOS BASE DE LA TARJETA (Globales o en register.css) --- */
+
+/* Fondo gris claro para toda la página */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5; /* Mismo fondo que el login */
+  padding: 20px;
+}
+
+/* El contenedor blanco con sombra y bordes redondeados */
+.login-container {
+  display: flex;
+  width: 100%;
+  max-width: 1000px; /* Un poco más ancho para el registro */
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05); /* Sombra suave */
+}
+
+/* --- SECCIÓN VISUAL (IZQUIERDA) --- */
+.login-visual {
+  flex: 1;
+  /* Usamos el link que pasaste */
+  background-image: url(https://img.freepik.com/fotos-premium/interior-sala-operaciones-clinica-moderna_11208-1702.jpg); 
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  color: #ffffff;
+  min-height: 100%; /* Para que cubra todo el alto de la tarjeta */
+}
+
+/* Oscurecemos un poco la imagen para que el texto blanco se lea perfecto */
+.visual-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.visual-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- REJILLA DEL FORMULARIO --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas */
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+/* Estilos para que los inputs se vean limpios como el login */
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.input-group input, .login-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fdfdfd;
+  transition: border 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #00a65a;
+  outline: none;
+}
+
+/* Sección del Formulario (Derecha) */
+.login-form-section {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilos de inputs, labels y botón (copia los del login si es necesario) */
+.input-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #333; }
+.input-group input, .login-form select {
+  width: 100%; padding: 12px 15px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #f9f9f9;
+}
+.btn-login-submit {
+  width: 100%; padding: 15px; background-color: #00a65a; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s;
+}
+.btn-login-submit:hover { background-color: #008d4c; }
+/* --- ESTILOS ESPECÍFICOS DEL REGISTRO (en register.css) --- */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas */
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  grid-column: span 2; /* Password ocupa todo el ancho */
+}
+
+/* Estilo para el SELECT de sexo */
+.login-form select {
+  appearance: none; /* Quita flecha por defecto */
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2300a65a%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 15px top 50%;
+  background-size: 12px auto;
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+  .login-container { flex-direction: column; }
+  .login-visual { min-height: 200px; padding: 20px; align-items: center; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-width { grid-column: span 1; }
+  .login-form-section { padding: 30px; }
+}

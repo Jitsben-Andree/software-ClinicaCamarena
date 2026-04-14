@@ -14,7 +14,7 @@ export class Pacientes implements OnInit {
   
   private pacienteService = inject(PacienteService);
   private fb = inject(FormBuilder);
-  private cdr = inject(ChangeDetectorRef); // Herramienta para forzar el repintado en pantalla
+  private cdr = inject(ChangeDetectorRef);
   
   pacientes: PacienteResponseDTO[] = [];
   cargando = true;
@@ -22,7 +22,8 @@ export class Pacientes implements OnInit {
 
   mostrarModal = false;
   guardando = false;
-  pacienteEditandoId: number | null = null; // Guardará el ID si estamos editando
+  pacienteEditandoId: number | null = null;
+  mensajeErrorModal = ''; // NUEVA VARIABLE: Para mostrar el error en el cuadro rojo
 
   // Definición del formulario reactivo
   pacienteForm = this.fb.nonNullable.group({
@@ -43,13 +44,13 @@ export class Pacientes implements OnInit {
 
   cargarPacientes() {
     this.cargando = true;
-    this.cdr.detectChanges(); // Fuerza a pintar el "Cargando..."
+    this.cdr.detectChanges();
 
     this.pacienteService.obtenerPacientes().subscribe({
       next: (datos) => {
         this.pacientes = datos;
         this.cargando = false;
-        this.cdr.detectChanges(); // Fuerza a pintar la tabla con datos
+        this.cdr.detectChanges();
       },
       error: (err) => {
         this.errorMensaje = 'Error al cargar pacientes.';
@@ -59,31 +60,28 @@ export class Pacientes implements OnInit {
     });
   }
 
-  // Se ejecuta al darle clic a "Nuevo Paciente" o "Editar"
   abrirModal(paciente?: PacienteResponseDTO) {
     this.mostrarModal = true;
+    this.mensajeErrorModal = ''; // Limpiamos cualquier error previo
+    this.guardando = false; // Nos aseguramos de que el botón no esté colgado
     
     if (paciente) {
-      // MODO EDICIÓN: Llenamos el formulario con los datos existentes
       this.pacienteEditandoId = paciente.idPaciente;
       this.pacienteForm.patchValue({
         dni: paciente.dni,
-        nombres: paciente.nombres,
-        apellidoPaterno: paciente.apellidoPaterno,
+        nombres: paciente.nombres || '',
+        apellidoPaterno: paciente.apellidoPaterno || '',
         apellidoMaterno: paciente.apellidoMaterno || '',
         fechaNacimiento: paciente.fechaNacimiento,
-        sexoBiologico: paciente.sexoBiologico,
+        sexoBiologico: paciente.sexoBiologico || 'M',
         celular: paciente.celular || '',
         correoContacto: paciente.correoContacto,
-        password: '' // Se deja vacío intencionalmente
+        password: '' 
       });
-      // Quitamos la obligación de la contraseña porque ya existe su cuenta
       this.pacienteForm.get('password')?.clearValidators();
     } else {
-      // MODO NUEVO PACIENTE: Limpiamos todo
       this.pacienteEditandoId = null;
       this.pacienteForm.reset({ sexoBiologico: 'M' });
-      // Exigimos contraseña obligatoria para crear la cuenta web
       this.pacienteForm.get('password')?.setValidators([Validators.required, Validators.minLength(6)]);
     }
     
@@ -92,54 +90,57 @@ export class Pacientes implements OnInit {
   }
 
   cerrarModal() {
-    // Evitamos cerrar el modal si se está guardando para no cortar la petición
     if (!this.guardando) {
       this.mostrarModal = false;
+      this.mensajeErrorModal = '';
       this.cdr.detectChanges();
     }
   }
 
   guardarPaciente() {
-    // Si falta algún dato obligatorio, no hacemos nada y pintamos en rojo
     if (this.pacienteForm.invalid) {
       this.pacienteForm.markAllAsTouched();
       return;
     }
 
     this.guardando = true;
+    this.mensajeErrorModal = ''; // Ocultamos el error al intentar de nuevo
     this.cdr.detectChanges();
 
     const datosFormulario = this.pacienteForm.getRawValue();
 
     if (this.pacienteEditandoId) {
-      // LLAMAMOS AL PUT (ACTUALIZAR)
       this.pacienteService.actualizarPaciente(this.pacienteEditandoId, datosFormulario).subscribe({
         next: () => this.finalizarGuardado('actualizado'),
         error: (err) => this.manejarError(err)
       });
     } else {
-      // LLAMAMOS AL POST (CREAR NUEVO)
       this.pacienteService.registrarPaciente(datosFormulario).subscribe({
         next: () => this.finalizarGuardado('registrado'),
         error: (err) => this.manejarError(err)
       });
     }
   }
-
-  // --- Funciones Auxiliares para reciclar código ---
   
   finalizarGuardado(accion: string) {
     console.log(`Paciente ${accion} exitosamente`);
     this.guardando = false;
     this.mostrarModal = false;
     this.cdr.detectChanges();
-    this.cargarPacientes(); // Refresca la tabla automáticamente
+    this.cargarPacientes(); 
   }
 
   manejarError(err: any) {
-    console.error('Error al guardar el paciente:', err);
-    this.guardando = false;
+    console.error('Error del servidor:', err);
+    this.guardando = false; // ¡AQUÍ ESTÁ LA MAGIA! Detiene el círculo de carga
+    
+    // Mostramos un mensaje claro en la pantalla
+    const mensajeBackend = err.error?.message || err.error;
+    if (typeof mensajeBackend === 'string' && mensajeBackend.includes('Error')) {
+        this.mensajeErrorModal = mensajeBackend;
+    } else {
+        this.mensajeErrorModal = 'Ocurrió un error. Verifica que el DNI o Correo no estén registrados en otro paciente.';
+    }
     this.cdr.detectChanges();
-    alert('Error al guardar: ' + (err.error?.message || 'Revisa la consola para más detalles.'));
   }
 }

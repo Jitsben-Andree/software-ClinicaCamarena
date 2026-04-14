@@ -1,0 +1,205 @@
+<main class="home-wrapper">
+
+  <div class="elegant-hero-carousel">
+    <div class="slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentSlide">
+      <div class="slide-bg" [ngStyle]="{'background-image': 'url(' + slide.image + ')'}"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-badge">Laboratorio Camarena Padilla</span>
+        <h1 class="slide-title">{{ slide.title }}</h1>
+        <p class="slide-subtitle">{{ slide.subtitle }}</p>
+       <div class="slide-actions">
+  <button routerLink="/reservar-cita" class="btn-main btn-reserve-impact">
+    <span class="material-symbols-outlined">calendar_month</span>
+    Reservar Cita
+  </button>
+  
+
+</div>
+      </div>
+    </div>
+    <button class="carousel-control prev" (click)="prevSlide()">
+      <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+    <button class="carousel-control next" (click)="nextSlide()">
+      <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+    <div class="carousel-dots">
+      <span class="dot" *ngFor="let slide of slides; let i = index"
+            [class.active]="i === currentSlide" (click)="goToSlide(i)"></span>
+    </div>
+  </div>
+
+  <section class="testimonials-section">
+    <h2 class="testimonials-title">¿Qué opinan nuestros pacientes?</h2>
+
+    <div class="testimonials-wrapper">
+      <div class="testimonials-left">
+        <div class="testimonial-item"
+             *ngFor="let t of testimonials; let i = index"
+             [class.active]="i === currentTestimonial">
+          <p class="testimonial-text">{{ t.text }}</p>
+          <div class="testimonial-meta">
+            <span class="testimonial-author">{{ t.name }}</span>
+            <a href="#" class="testimonial-link">( ver carta )</a>
+          </div>
+        </div>
+
+        <div class="testimonial-dots">
+          <span class="t-dot"
+                *ngFor="let t of testimonials; let i = index"
+                [class.active]="i === currentTestimonial"
+                (click)="goToTestimonial(i)"></span>
+        </div>
+      </div>
+
+      <div class="testimonials-divider"></div>
+
+      <div class="testimonials-right">
+        <div class="avatar-img-wrapper">
+          <img
+            [src]="testimonials[currentTestimonial].avatar"
+            [alt]="testimonials[currentTestimonial].name"
+            class="avatar-photo"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plansalud-section">
+    <video class="plansalud-video" autoplay muted loop playsinline>
+      <source src="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4" type="video/mp4">
+    </video>
+    <div class="plansalud-video-overlay"></div>
+
+    <div class="plansalud-content">
+      <div class="plansalud-header">
+        <div class="plansalud-badge">Cobertura Total</div>
+        <h2 class="plansalud-title">PlanSalud</h2>
+        <p class="plansalud-tagline">Protegerte, el primer paso para cuidarte</p>
+        <p class="plansalud-desc">
+          Conoce PlanSalud y recibe la mejor cobertura en atenciones médicas,
+          emergencias, hospitalización y los diversos servicios que te ofrecemos
+        </p>
+        <button class="btn-plansalud" routerLink="/plan-salud">ver más</button>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <span class="material-symbols-outlined">emergency</span>
+          </div>
+          <div class="benefit-number">24/7</div>
+          <div class="benefit-label">Emergencias</div>
+          <p class="benefit-desc">Atención inmediata las 24 horas del día, los 7 días de la semana</p>
+        </div>
+
+        <div class="benefit-card benefit-card--featured">
+          <div class="benefit-icon">
+            <span class="material-symbols-outlined">local_hospital</span>
+          </div>
+          <div class="benefit-number">100%</div>
+          <div class="benefit-label">Hospitalización</div>
+          <p class="benefit-desc">Cobertura completa en hospitalización y procedimientos médicos</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <span class="material-symbols-outlined">vaccines</span>
+          </div>
+          <div class="benefit-number">+50</div>
+          <div class="benefit-label">Análisis incluidos</div>
+          <p class="benefit-desc">Más de 50 tipos de análisis clínicos cubiertos en tu plan</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <span class="material-symbols-outlined">verified</span>
+          </div>
+          <div class="benefit-number">98%</div>
+          <div class="benefit-label">Satisfacción</div>
+          <p class="benefit-desc">Nuestros pacientes confían y recomiendan nuestros servicios</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="premium-footer">
+  <div class="footer-wave">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+    </svg>
+  </div>
+
+  <div class="footer-container">
+    <div class="footer-col brand-col">
+      <div class="footer-logo">
+        <span class="material-symbols-outlined logo-icon">science</span>
+        <h3>Laboratorio<br>Camarena Padilla</h3>
+      </div>
+      <p class="footer-desc">
+        Tecnología de vanguardia y atención humana. Cuidamos lo que más valoras: tu salud y la de tu familia en todo Huancayo.
+      </p>
+      <div class="social-links">
+        <a href="#" class="social-btn"><span class="material-symbols-outlined">thumb_up</span></a>
+        <a href="#" class="social-btn"><span class="material-symbols-outlined">photo_camera</span></a>
+        <a href="#" class="social-btn"><span class="material-symbols-outlined">play_arrow</span></a>
+      </div>
+    </div>
+
+    <div class="footer-col links-col">
+      <h4>Enlaces Rápidos</h4>
+      <ul>
+        <li><a routerLink="/"><span class="material-symbols-outlined">chevron_right</span> Inicio</a></li>
+        <li><a routerLink="/nosotros"><span class="material-symbols-outlined">chevron_right</span> Nosotros</a></li>
+        <li><a routerLink="/servicios"><span class="material-symbols-outlined">chevron_right</span> Servicios</a></li>
+        <li><a routerLink="/resultados"><span class="material-symbols-outlined">chevron_right</span> Intranet Pacientes</a></li>
+        <li><a routerLink="/plan-salud"><span class="material-symbols-outlined">chevron_right</span> PlanSalud</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col contact-col">
+      <h4>Contáctanos</h4>
+      <div class="contact-item">
+        <span class="material-symbols-outlined">location_on</span>
+        <p>Calle Real N° 959 Of. 201<br>Huancayo - Junín</p>
+      </div>
+      <div class="contact-item">
+        <span class="material-symbols-outlined">call</span>
+        <p>+51 964 002 360<br>(064) 219994</p>
+      </div>
+      <div class="contact-item">
+        <span class="material-symbols-outlined">mail</span>
+        <p>consultas@camarenapadilla.com<br>resultados@camarenapadilla.com</p>
+      </div>
+    </div>
+
+    <div class="footer-col map-col">
+      <h4>Nuestra Ubicación</h4>
+      <div class="map-wrapper">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.7607736652436!2d-75.2104523!3d-12.0671871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x910e96403264627d%3A0xcda6b73bba7d6e!2sC.%20Real%20959%2C%20Huancayo%2012000!5e0!3m2!1ses!2spe!4v1714580000000!5m2!1ses!2spe" 
+          width="100%" 
+          height="100%" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom-container">
+      <p>© 2026 Laboratorio Camarena Padilla. Todos los derechos reservados.</p>
+      <div class="legal-links">
+        <a href="#">Términos y Condiciones</a>
+        <a href="#">Políticas de Privacidad</a>
+      </div>
+    </div>
+  </div>
+</footer>

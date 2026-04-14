@@ -1,0 +1,73 @@
+<main class="plan-salud-page">
+  <section class="plan-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="badge">Bienestar Garantizado</span>
+      <h1>Tu salud, protegida por los <br><span class="text-green">Mejores Expertos</span></h1>
+      <p>Diseñamos planes integrales que se adaptan a tu ritmo de vida y al de tu familia en Huancayo.</p>
+    </div>
+  </section>
+
+  <section class="pricing-section">
+    <div class="container">
+      <div class="pricing-grid">
+        <div class="plan-card" *ngFor="let plan of planes" [class.featured]="plan.popular">
+          <div class="popular-tag" *ngIf="plan.popular">Más Elegido</div>
+          <h3 [style.color]="plan.color">{{ plan.nombre }}</h3>
+          <div class="price">
+            <span class="currency">S/</span>
+            <span class="amount">{{ plan.precio }}</span>
+            <span class="period">/mes</span>
+          </div>
+          <ul class="benefits-list">
+            <li *ngFor="let b of plan.beneficios">
+              <span class="material-symbols-outlined">check_circle</span> {{ b }}
+            </li>
+          </ul>
+          <button class="btn-subscribe" [style.background]="plan.color">Afiliarme ahora</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Compara nuestras coberturas</h2>
+        <div class="underline"></div>
+      </div>
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Beneficio</th>
+              <th>Básico</th>
+              <th>Familiar</th>
+              <th>Senior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Análisis de Sangre</td>
+              <td><span class="check">✔</span></td>
+              <td><span class="check">✔</span></td>
+              <td><span class="check">✔</span></td>
+            </tr>
+            <tr>
+              <td>Atención Domiciliaria</td>
+              <td>-</td>
+              <td><span class="check">✔</span></td>
+              <td><span class="check">✔</span></td>
+            </tr>
+            <tr>
+              <td>Especialidades Médicas</td>
+              <td>15% desc.</td>
+              <td>25% desc.</td>
+              <td>30% desc.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>

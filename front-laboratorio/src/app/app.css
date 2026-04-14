@@ -1,0 +1,4 @@
+.main-content {
+  min-height: 80vh; /* Para que el contenido siempre ocupe la pantalla */
+  background-color: #f9fbf9; /* El fondo grisáceo muy pálido de salud */
+}

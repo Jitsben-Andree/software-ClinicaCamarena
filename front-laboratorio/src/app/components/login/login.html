@@ -1,0 +1,52 @@
+<main class="login-page">
+  <div class="login-container">
+    
+    <div class="login-visual">
+      <div class="visual-overlay"></div>
+      <div class="visual-content">
+        <span class="badge">Laboratorio Camarena Padilla</span>
+        <h2>Tu salud en buenas manos.</h2>
+        <p>Accede a tus resultados con la precisión que nos caracteriza.</p>
+      </div>
+    </div>
+
+    <div class="login-form-section">
+      <div class="form-header">
+        <span class="material-symbols-outlined icon-header">fingerprint</span>
+        <h1>Acceso Seguro</h1>
+        <p>Gestiona tus resultados y citas rápidamente.</p>
+      </div>
+
+      <form class="login-form" (ngSubmit)="onLogin()">
+        
+        <div class="input-group">
+          <label>Correo Electrónico</label>
+          <input 
+            type="email" 
+            name="correo" 
+            [(ngModel)]="loginData.correo" 
+            placeholder="ejemplo@correo.com" 
+            required>
+        </div>
+
+        <div class="input-group">
+          <label>Contraseña / Código</label>
+          <input 
+            type="password" 
+            name="password" 
+            [(ngModel)]="loginData.password" 
+            placeholder="••••••••" 
+            required>
+        </div>
+        
+        <button type="submit" class="btn-login-submit">Ingresar al Sistema</button>
+        
+        <div class="form-footer">
+          <p>¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a></p>
+          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</main>

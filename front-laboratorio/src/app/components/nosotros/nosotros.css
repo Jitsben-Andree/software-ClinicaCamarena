@@ -1,0 +1,150 @@
+:host {
+  --primary-green: #00965e;
+  --dark-bg: #001f15;
+}
+
+.about-page {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #334155;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- HERO --- */
+.about-hero {
+  position: relative;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  text-align: center;
+  color: white;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,31,21,0.8));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.badge {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #00d285;
+  font-size: 0.9rem;
+}
+
+.about-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 20px 0;
+  line-height: 1.1;
+}
+
+.text-green { color: var(--primary-green); }
+
+/* --- MISIÓN & VISIÓN --- */
+.mission-vision {
+  padding: 100px 0;
+  background-color: #f8fafc;
+}
+
+.mv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+}
+
+.mv-card {
+  background: white;
+  padding: 50px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.mv-card:hover { transform: translateY(-10px); }
+
+.mv-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(0, 150, 94, 0.1);
+  color: var(--primary-green);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.mv-icon span { font-size: 30px; }
+
+.mv-card h2 { font-size: 1.8rem; margin-bottom: 20px; color: #1e293b; }
+.mv-card p { line-height: 1.7; color: #64748b; }
+
+/* --- VALORES --- */
+.values-section { padding: 100px 0; text-align: center; }
+
+.section-header h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+.underline {
+  width: 60px;
+  height: 4px;
+  background: var(--primary-green);
+  margin: 0 auto 60px;
+  border-radius: 2px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.value-item span { font-size: 40px; color: var(--primary-green); margin-bottom: 15px; }
+.value-item h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
+.value-item p { font-size: 0.95rem; color: #64748b; }
+
+/* --- STATS --- */
+.stats-section {
+  background: var(--dark-bg);
+  padding: 80px 0;
+  color: white;
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-box .number {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary-green);
+}
+
+.stat-box .label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .mv-grid, .values-grid, .stats-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-hero h1 { font-size: 2.5rem; }
+}

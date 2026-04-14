@@ -1,0 +1,51 @@
+<header class="header-wrapper">
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="info-group">
+        <div class="info-item">
+          <span class="material-symbols-outlined icon-small">location_on</span>
+          <span>Calle Real N° 959 Of. 201, Huancayo</span>
+        </div>
+        <div class="info-item">
+          <span class="material-symbols-outlined icon-small">schedule</span>
+          <span>Lunes a Sábado | 8:00 am - 8:00 pm</span>
+        </div>
+      </div>
+      <div class="info-group">
+        <div class="info-item">
+          <span class="material-symbols-outlined icon-small">call</span>
+          <span>(064) 219994</span>
+        </div>
+        <div class="info-item">
+          <span class="material-symbols-outlined icon-small">smartphone</span>
+          <span>964 002 360</span>
+        </div>
+        <a routerLink="/login" class="top-bar-link"></a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <div class="container nav-content">
+      <div class="logo-container">
+        <img routerLink="/" src="logo-camarena.png" alt="Laboratorio Camarena Padilla" class="logo-img" style="cursor: pointer;">
+      </div>
+
+      <div class="nav-actions">
+        <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" class="nav-link">Inicio</a>
+        <a routerLink="/nosotros" routerLinkActive="active-link" class="nav-link">Nosotros</a>
+        <a routerLink="/servicios" routerLinkActive="active-link" class="nav-link">Servicios</a>
+        
+        <button *ngIf="!isLoggedIn()" routerLink="/login" class="btn-primary-impact">
+          <span class="material-symbols-outlined">login</span>
+          INGRESAR AQUÍ
+        </button>
+
+        <button *ngIf="isLoggedIn()" (click)="onLogout()" class="btn-logout-impact">
+          <span class="material-symbols-outlined">logout</span>
+          CERRAR SESIÓN
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>

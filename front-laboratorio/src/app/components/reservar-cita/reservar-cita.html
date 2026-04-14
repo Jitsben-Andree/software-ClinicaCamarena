@@ -1,0 +1,103 @@
+<main class="premium-booking-wrapper">
+  <div class="dynamic-bg">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+  </div>
+
+  <div class="main-booking-card animate-in">
+    <header class="booking-header">
+      <div class="header-content">
+        <span class="badge-gold">Agendamiento Exclusivo</span>
+        <h1>Reserva tu Cita</h1>
+        <p>Selecciona tu servicio y horario con total comodidad.</p>
+      </div>
+      <div class="logo-box">
+        <img src="logo-camarena.png" alt="Laboratorio" class="premium-logo">
+      </div>
+    </header>
+
+    <div class="booking-content-grid">
+      <section class="services-selection">
+        <div class="section-title">
+          <span class="step-number">1</span>
+          <h3>Elige tu Servicio</h3>
+        </div>
+        
+        <div class="premium-services-list">
+          <div class="p-service-card" [class.active]="servicioSeleccionado === 'analisis'" (click)="seleccionar('analisis')">
+            <div class="card-icon-area"><span class="material-symbols-outlined">biotech</span></div>
+            <div class="card-text-area">
+              <h4>Análisis Clínicos</h4>
+              <p>Sangre, orina y chequeos preventivos.</p>
+            </div>
+            <div class="selection-check"><span class="material-symbols-outlined">check_circle</span></div>
+          </div>
+
+          <div class="p-service-card" [class.active]="servicioSeleccionado === 'micro'" (click)="seleccionar('micro')">
+            <div class="card-icon-area"><span class="material-symbols-outlined">microbiology</span></div>
+            <div class="card-text-area">
+              <h4>Microbiología</h4>
+              <p>Cultivos y pruebas especializadas.</p>
+            </div>
+            <div class="selection-check"><span class="material-symbols-outlined">check_circle</span></div>
+          </div>
+
+          <div class="p-service-card" [class.active]="servicioSeleccionado === 'rayos'" (click)="seleccionar('rayos')">
+            <div class="card-icon-area"><span class="material-symbols-outlined">radiology</span></div>
+            <div class="card-text-area">
+              <h4>Rayos X / Eco</h4>
+              <p>Imágenes diagnósticas avanzadas.</p>
+            </div>
+            <div class="selection-check"><span class="material-symbols-outlined">check_circle</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="appointment-details">
+        <div class="section-title">
+          <span class="step-number">2</span>
+          <h3>Detalles de la Cita</h3>
+        </div>
+
+        <form class="premium-form">
+          <div class="input-group">
+            <div class="input-wrapper material-input">
+              <span class="material-symbols-outlined icon-form">calendar_month</span>
+              <input type="date" required>
+              <div class="input-bar"></div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-wrapper material-input">
+              <span class="material-symbols-outlined icon-form">schedule</span>
+              <select required>
+                <option value="" disabled selected>Selecciona tu hora</option>
+                <option>08:00 AM</option>
+                <option>09:30 AM</option>
+                <option>11:00 AM</option>
+              </select>
+              <div class="input-bar"></div>
+            </div>
+          </div>
+
+          <button type="submit" (click)="confirmarReserva($event)" class="btn-confirm-premium">
+            <span>Confirmar Reserva</span>
+            <div class="btn-shine"></div>
+          </button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="success-toast" *ngIf="mostrarMensaje">
+    <div class="toast-content">
+      <span class="material-symbols-outlined check-icon">check_circle</span>
+      <div class="message">
+        <strong>¡Reserva Exitosa!</strong>
+        <p>Tu cita se reservó correctamente.</p>
+      </div>
+    </div>
+    <div class="progress-bar"></div>
+  </div>
+</main>

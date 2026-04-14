@@ -1,0 +1,84 @@
+<main class="login-page">
+  <div class="login-container">
+    
+    <div class="login-visual">
+      <div class="visual-overlay"></div>
+      <div class="visual-content">
+        <span class="badge">Nuevo Paciente</span>
+        <h2>Únete a nuestra plataforma digital.</h2>
+        <p>Precisión en tus resultados, calidez en nuestra atención.</p>
+      </div>
+    </div>
+
+    <div class="login-form-section">
+      <div class="form-header">
+        <span class="material-symbols-outlined icon-header">person_add</span>
+        <h1>Crear Cuenta</h1>
+        <p>Ingresa tus datos personales para empezar.</p>
+      </div>
+
+      <form class="login-form" (ngSubmit)="onRegister()">
+        
+        <div class="form-grid">
+          
+          <div class="input-group">
+            <label>Nombres</label>
+            <input type="text" name="nombres" [(ngModel)]="nuevoPaciente.nombres" placeholder="Nombres" required>
+          </div>
+
+          <div class="input-group">
+            <label>Apellido Paterno</label>
+            <input type="text" name="apellidoPaterno" [(ngModel)]="nuevoPaciente.apellidoPaterno" placeholder="Apellido Paterno" required>
+          </div>
+
+          <div class="input-group">
+            <label>Apellido Materno</label>
+            <input type="text" name="apellidoMaterno" [(ngModel)]="nuevoPaciente.apellidoMaterno" placeholder="Apellido Materno">
+          </div>
+
+          <div class="input-group">
+            <label>DNI / Documento</label>
+            <input type="text" name="dni" [(ngModel)]="nuevoPaciente.dni" placeholder="Número de identidad" required>
+          </div>
+
+          <div class="input-group">
+            <label>Fecha de Nacimiento</label>
+            <input type="date" name="fechaNacimiento" [(ngModel)]="nuevoPaciente.fechaNacimiento" required>
+          </div>
+
+          <div class="input-group">
+            <label>Sexo Biológico</label>
+            <select name="sexoBiologico" [(ngModel)]="nuevoPaciente.sexoBiologico" required>
+              <option value="" disabled selected>Selecciona</option>
+              <option value="M">Masculino</option>
+              <option value="F">Femenino</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Celular</label>
+            <input type="tel" name="celular" [(ngModel)]="nuevoPaciente.celular" placeholder="999 999 999">
+          </div>
+
+          <div class="input-group">
+            <label>Correo de Contacto</label>
+            <input type="email" name="correoContacto" [(ngModel)]="nuevoPaciente.correoContacto" placeholder="ejemplo@correo.com" required>
+          </div>
+
+          <div class="input-group full-width">
+            <label>Contraseña para tu cuenta web</label>
+            <input type="password" name="password" [(ngModel)]="nuevoPaciente.password" placeholder="Mínimo 6 caracteres" required>
+          </div>
+
+        </div>
+        
+        <button type="submit" class="btn-login-submit">Finalizar Registro</button>
+        
+        <div class="form-footer">
+          <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia Sesión</a></p>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</main>

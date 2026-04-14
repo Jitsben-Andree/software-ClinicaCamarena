@@ -184,6 +184,25 @@
 
         </div>
 
+        <!-- ZONA DE ALERTAS Y ERRORES -->
+        @if ((pacienteForm.invalid && pacienteForm.touched) || mensajeErrorModal) {
+          <div class="mt-6">
+            <!-- Si faltan datos en el formulario -->
+            @if (pacienteForm.invalid && pacienteForm.touched) {
+              <div class="bg-yellow-50 border-l-4 border-yellow-500 p-3 rounded-md mb-3">
+                <p class="text-sm text-yellow-800 font-bold">⚠️ Por favor, completa todos los campos obligatorios (*) correctamente. Asegúrate de que el DNI tenga al menos 8 dígitos y la contraseña 6 caracteres.</p>
+              </div>
+            }
+            
+            <!-- Si el servidor rechaza la petición (ej. DNI ya existe) -->
+            @if (mensajeErrorModal) {
+              <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-md shadow-sm">
+                <p class="text-sm font-medium text-red-800">{{ mensajeErrorModal }}</p>
+              </div>
+            }
+          </div>
+        }
+
         <!-- Botones del Modal -->
         <div class="mt-8 flex justify-end gap-3 pt-4 border-t border-gray-100">
           <button type="button" (click)="cerrarModal()" class="px-5 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors" [disabled]="guardando">
